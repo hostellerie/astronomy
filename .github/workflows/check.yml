@@ -24,7 +24,7 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: ctype, iconv, json, tokenizer
           coverage: none
-      - run: find . -not -path './.git/*' -not -path './dist/*' \\( -name '*.php' -o -name '*.inc' \\) -print0 | xargs -0 -n1 php -l
+      - run: find . -not -path './.git/*' -not -path './dist/*' \( -name '*.php' -o -name '*.inc' \) -print0 | xargs -0 -n1 php -l
       - run: for test in tests/*.php; do php "$test" || exit "$?"; done
   package:
     runs-on: ubuntu-latest
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
