@@ -2,7 +2,7 @@
 .astro-card, .astro-help { box-sizing: border-box; overflow-wrap: anywhere; line-height: 1.55; }
 .astro-card *, .astro-help * { box-sizing: border-box; }
 .astro-overview { padding-block: .5rem 1rem; }
-.astro-overview__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(19rem,100%),1fr)); align-items: start; gap: 1rem; }
+.astro-overview__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 68rem; align-items: start; gap: 1rem; }
 .astro-card { --astro-bg: #101c31; --astro-txt: #edf4ff; --astro-muted: #c1d1e9; --astro-line: #425773; --astro-accent: #bdd9ff; --astro-cell: #263d5d; --astro-pad: 1rem; width: 100%; min-width: 0; padding: var(--astro-pad); color: var(--astro-txt); background: var(--astro-bg); border: 1px solid var(--astro-line); border-radius: .9rem; }
 .astro-card--light { --astro-bg: #f4f8ff; --astro-txt: #142641; --astro-muted: #445a76; --astro-line: #95abc6; --astro-accent: #194c85; --astro-cell: #dcecff; }
 .astro-card--dusk { --astro-bg: #30233c; --astro-txt: #fcf2ff; --astro-muted: #ebd9f0; --astro-line: #755c85; --astro-accent: #ffdaaf; --astro-cell: #533d62; }
@@ -22,7 +22,8 @@
 .astro-card .astro-moon p { margin: .15rem 0; color: var(--astro-muted); }
 .astro-card .astro-values { margin: 0; padding: 0; }
 .astro-card .astro-values > div { display: flex; gap: .2rem .7rem; justify-content: space-between; flex-wrap: wrap; padding-block: .33rem; border-bottom: 1px solid var(--astro-line); }
-.astro-card .astro-values dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--astro-accent); }
+.astro-card .astro-values dt { margin: 0; padding: 0; font-weight: 600; }
+.astro-card .astro-values dd { margin: 0; padding: 0; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--astro-accent); }
 .astro-card .astro-info { margin-block: .55rem 0; color: var(--astro-muted); font-size: .9em; }
 .astro-card .astro-calendar { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; margin: 0 0 .45rem; border: 0; font-variant-numeric: tabular-nums; }
 .astro-card .astro-calendar caption { text-align: start; font-weight: 700; padding-block: .2rem; color: var(--astro-txt); }
@@ -40,6 +41,9 @@
 .astro-help p { margin: .65rem 0 0; }
 .astro-help__nav a, .astro-help__nav button { min-height: 44px; padding: .35rem .8rem; border: 1px solid currentColor; border-radius: .4rem; display: inline-flex; align-items: center; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .astro-help__nav form { margin: 0; }
+@media (max-width: 680px) {
+    .astro-overview__grid { grid-template-columns: minmax(0,1fr); }
+}
 @media (max-width: 480px) {
     .astro-card--roomy { --astro-pad: .85rem; }
     .astro-card .astro-values > div { gap: .15rem .55rem; }

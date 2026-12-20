@@ -20,7 +20,8 @@ not a stable release.
 2. Open **Astronomy → Help** under the native administrative menu. The plugin
    starts with **Moon today** enabled. The **Configuration** button leads to
    native Geeklog settings, where each of the four modules can be turned on or
-   off. Use the native block controls to arrange the side blocks.
+   off. Select the left or right column in Astronomy Configuration. Geeklog’s
+   Blocks panel lists the dynamically registered blocks.
 3. For the solar card, enter a decimal latitude and longitude. East and north
    are positive. Set the observatory's time zone if it differs from the site's
    IANA time zone. Blank coordinates do not affect the other three modules.
@@ -30,6 +31,13 @@ not a stable release.
 5. To stop showing the cards without losing the settings, disable Astronomy.
    Native uninstall discards plugin settings; there is no dedicated astronomy
    database table.
+
+## Compatibility tested
+
+The native ZIP, administration and public blocks were tested with Geeklog
+2.2.2/PHP 5.6.40 and Geeklog 2.2.3 Beta 2/PHP 8.4.27 on Debian ARM64. The
+Chromium look-and-feel check covered Denim and Eclipse at 320, 390 and
+1280 px. PHP-only CI results are separate from this Geeklog/browser matrix.
 
 ## Limits and provenance
 

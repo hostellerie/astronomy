@@ -88,3 +88,11 @@ function plugin_getconfigtooltip_astronomy($key)
     );
     return isset($text[$key]) ? astronomy_native_label($text[$key]) : '';
 }
+
+/** @return array Current block titles, shared with the public language resources. */
+function astronomy_native_titles()
+{
+    $file = astronomy_native_french() ? 'fr.php' : 'en.php';
+    $strings = require __DIR__ . '/language/' . $file;
+    return array_intersect_key($strings, array('moon' => true, 'sun' => true, 'calendar' => true, 'seasons' => true));
+}

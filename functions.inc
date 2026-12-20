@@ -58,8 +58,10 @@ function plugin_cclabel_astronomy()
 /** @return string No raw header output is needed; register the native resource. */
 function plugin_getheadercode_astronomy()
 {
-    global $_CONF, $_SCRIPTS;
-    if (!empty($_SCRIPTS) && !empty($_CONF['site_url'])) {
+    global $_CONF, $_SCRIPTS, $_ASTRONOMY_NEEDS_CSS;
+    $script = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
+    $ownPage = strpos($script, '/astronomy/') !== false;
+    if (($ownPage || !empty($_ASTRONOMY_NEEDS_CSS)) && !empty($_SCRIPTS) && !empty($_CONF['site_url'])) {
         $asset = $_CONF['path_html'] . 'astronomy/astronomy.css';
         $hash = is_readable($asset) ? sha1_file($asset) : false;
         $version = plugin_chkVersion_astronomy() . ($hash ? '-' . substr($hash, 0, 12) : '');
@@ -80,11 +82,7 @@ function plugin_getBlocksConfig_astronomy($side, $topic = '')
     if ($side !== $config['block_side']) {
         return array();
     }
-    $titles = astronomy_native_french()
-        ? array('moon' => 'La Lune aujourd’hui', 'sun' => 'Le Soleil aujourd’hui',
-            'calendar' => 'Calendrier lunaire', 'seasons' => 'Les saisons')
-        : array('moon' => 'Moon Today', 'sun' => 'Sun Today',
-            'calendar' => 'Lunar Calendar', 'seasons' => 'Seasons');
+    $titles = astronomy_native_titles();
     $blocks = array();
     $order = 100;
     foreach ($titles as $module => $title) {
@@ -129,8 +127,13 @@ function astronomy_native_block($module)
     if (empty($config[$module . '_enabled'])) {
         return '';
     }
+    global $_ASTRONOMY_NEEDS_CSS;
     require_once __DIR__ . '/lib/render.php';
-    return astronomy_render_block($module);
+    $html = astronomy_render_block($module);
+    if ($html !== '') {
+        $_ASTRONOMY_NEEDS_CSS = true;
+    }
+    return $html;
 }
 
 /** @return string Native Moon Today PHP-block content. */

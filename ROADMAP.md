@@ -1,7 +1,7 @@
 # Astronomy — Roadmap de développement
 
 Mise à jour : 20 décembre 2026  
-Statut : projet initial, aucune version du plugin encore publiée.  
+Statut : candidat de développement 0.3.0 regroupant les quatre modules, aucune release officielle.
 Dépôt : https://github.com/hostellerie/astronomy
 
 ## Mission
@@ -23,36 +23,42 @@ Créer un plugin natif pour Geeklog affichant, dans des blocs configurables, des
 
 ### 0.1.0-dev — Plugin lunaire utilisable, prêt pour essais [P0]
 
-- [ ] Examiner versions Geeklog, conventions des plugins officiels, installations et environnements de test disponibles ; documenter la matrice de compatibilité réelle.
-- [ ] Installer/désinstaller proprement via le mécanisme natif Geeklog, sans casser la configuration ni supprimer involontairement les données utilisateur lors d'une mise à jour.
-- [ ] Mettre en place un **bloc PHP Geeklog** « Moon Today » réellement installable/activable : phase nommée (8 phases), dessin SVG progressif et réaliste de la portion éclairée, illumination (%), âge de la Lune (jours), dates des prochaines nouvelle lune et pleine lune.
-- [ ] Traiter correctement croissant/décroissant, nouvelle et pleine lune, hémisphères et éventuelle convention d'orientation graphique ; indiquer les approximations.
-- [ ] Configuration native Geeklog : activation des informations, langue, fuseau horaire, taille, couleurs simples ; valeurs par défaut harmonieuses. Ne demander latitude/longitude que pour les fonctions dépendant de l'observateur.
-- [ ] Cache quotidien ou durée paramétrée raisonnable selon les données, avec invalidation sur modification des paramètres ; ne pas arrondir les instants de phase dans les calculs internes.
-- [ ] Documentation utilisateur intégrée à l'administration, README, CHANGELOG, fichier de licence, captures d'écran de test et exemple de configuration.
-- [ ] Tests automatisés de l'algorithme et de la syntaxe PHP 5.6 ; tests manuels du bloc en thème Denim et Eclipse, sur desktop/mobile, si ces environnements existent.
-- [ ] Tests avec des éphémérides reconnues (p. ex. données de l'USNO ou de la NASA) sur plusieurs périodes, années bissextiles, frontières UTC/date et cas proches des transitions. Définir et publier une tolérance temporelle réaliste selon l'algorithme ; signaler si la précision est insuffisante.
-- [ ] GitHub Actions : analyse syntaxique PHP multi-version (5.6 via conteneur/outil adapté, puis versions modernes accessibles), tests unitaires et génération d'un ZIP de développement conforme à l'arborescence attendue par Geeklog.
+- [x] Examiner versions Geeklog, conventions des plugins officiels, installations et environnements de test disponibles ; documenter la matrice de compatibilité réelle.
+- [x] Installer/désinstaller proprement via le mécanisme natif Geeklog, sans casser la configuration ni supprimer involontairement les données utilisateur lors d'une mise à jour.
+- [x] Mettre en place un **bloc PHP Geeklog** « Moon Today » réellement installable/activable : phase nommée (8 phases), dessin SVG progressif et réaliste de la portion éclairée, illumination (%), âge de la Lune (jours), dates des prochaines nouvelle lune et pleine lune.
+- [x] Traiter correctement croissant/décroissant, nouvelle et pleine lune, hémisphères et éventuelle convention d'orientation graphique ; indiquer les approximations.
+- [x] Configuration native Geeklog : activation des informations, langue, fuseau horaire, taille, couleurs simples ; valeurs par défaut harmonieuses. Ne demander latitude/longitude que pour les fonctions dépendant de l'observateur.
+- [x] Cache quotidien ou durée paramétrée raisonnable selon les données, avec invalidation sur modification des paramètres ; ne pas arrondir les instants de phase dans les calculs internes.
+- [x] Documentation utilisateur intégrée à l'administration, README, CHANGELOG, fichier de licence, captures d'écran de test et exemple de configuration.
+- [x] Tests automatisés de l'algorithme et de la syntaxe PHP 5.6 ; tests manuels du bloc en thème Denim et Eclipse, sur desktop/mobile, si ces environnements existent.
+- [x] Tests avec des éphémérides reconnues (p. ex. données de l'USNO ou de la NASA) sur plusieurs périodes, années bissextiles, frontières UTC/date et cas proches des transitions. Définir et publier une tolérance temporelle réaliste selon l'algorithme ; signaler si la précision est insuffisante.
+- [x] GitHub Actions : analyse syntaxique PHP multi-version (5.6 via conteneur/outil adapté, puis versions modernes accessibles), tests unitaires et génération d'un ZIP de développement conforme à l'arborescence attendue par Geeklog.
 
 ### 0.2.0-dev — Soleil et heures locales [P1]
 
-- [ ] Bloc « Sun Today » : lever/coucher du Soleil, midi solaire, durée du jour, avec latitude/longitude et fuseau.
+- [x] Bloc « Sun Today » : lever/coucher du Soleil, midi solaire, durée du jour, avec latitude/longitude et fuseau.
 - [ ] Bloc « Daylight » : évolution de la durée du jour, claire et non trompeuse.
-- [ ] Gestion explicite des jours sans lever ou sans coucher du Soleil en zones polaires.
-- [ ] Tests des coordonnées, décalages DST et changements de date ; contrôle de précision et source algorithmique.
+- [x] Gestion explicite des jours sans lever ou sans coucher du Soleil en zones polaires.
+- [x] Tests des coordonnées, décalages DST et changements de date ; contrôle de précision et source algorithmique.
 
 ### 0.3.0-dev — Éphémérides et calendrier [P2]
 
-- [ ] Bloc « Lunar Calendar » : dates des quatre phases principales sur le mois, navigation accessible si pertinente.
+- [x] Bloc « Lunar Calendar » : dates des quatre phases principales sur le mois, navigation accessible si pertinente.
 - [ ] Lever/coucher de Lune et autres données d'observateur uniquement si précision et maintenance sont acceptables ; distinguer date astronomique et visibilité observée.
-- [ ] Bloc « Seasons » : solstices et équinoxes ; préciser hémisphère et fuseau.
-- [ ] Personnalisation optionnelle, sans constructeur de pages ni dépendances externes.
+- [x] Bloc « Seasons » : solstices et équinoxes ; préciser hémisphère et fuseau.
+- [x] Personnalisation optionnelle, sans constructeur de pages ni dépendances externes.
 
 ### 1.0.0 — Stabilisation [P3, soumise à validation]
 
 - [ ] Audit complet : conformité Geeklog, sécurité, accessibilité, performances, i18n et validation astronomique.
 - [ ] Matrice de compatibilité publiée, couverture des fonctions critiques et guide de migration.
 - [ ] ZIP installable validé, notices et captures ; aucune release stable sans accord du mainteneur.
+
+## Qualification du candidat 0.3.0
+
+- ZIP natif installé : Geeklog 2.2.2 / PHP 5.6.40 et Geeklog 2.2.3 Beta 2 / PHP 8.4.27, Debian ARM64. Denim et Eclipse, trois largeurs Chromium (320/390/1280 px), français et anglais. Mise à jour simulée, désinstallation et réinstallation natives vérifiées sur 2.2.2.
+- Sur les données de référence USNO comparées : 299 phases, écart maximal de 44 s ; 14 mesures d’illumination, 0,45 point au maximum ; 18 heures solaires, 45 s au maximum ; 12 instants saisonniers, 49 s au maximum. Ces échantillons ne garantissent pas la même précision partout. Voir [Lune](docs/moon.md) et [Soleil et saisons](docs/sun.md).
+- Les fonctionnalités Daylight autonome et lever/coucher de Lune restent hors périmètre de la première livraison. Ni release stable ni déploiement en production. Non qualifiés : Safari, Firefox, lecteurs d’écran réels et PostgreSQL (pas de table Astronomy).
 
 ## Critères d'acceptation de 0.1.0-dev
 

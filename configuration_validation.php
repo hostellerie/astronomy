@@ -16,7 +16,7 @@ foreach (astronomy_config_entries() as $astroKey => $astroEntry) {
     } else {
         $astroRule = 'astronomy_location';
     }
-    $_CONF_VALIDATE['astronomy'][$astroKey] = array('rule' => $astroRule, 'allowEmpty' => true);
+    $_CONF_VALIDATE['astronomy'][$astroKey] = array('rule' => $astroRule);
 }
 unset($astroChoices, $astroKey, $astroEntry, $astroRule);
 
