@@ -48,6 +48,24 @@ Créer un plugin natif pour Geeklog affichant, dans des blocs configurables, des
 - [x] Bloc « Seasons » : solstices et équinoxes ; préciser hémisphère et fuseau.
 - [x] Personnalisation optionnelle, sans constructeur de pages ni dépendances externes.
 
+### 0.4.0-dev — Éphémérides internationales et sélection géographique
+
+- [ ] Ajouter en haut de /astronomy/ un sélecteur facultatif pays puis ville, avec recherche, capitale par défaut et principales villes ; prévoir un retour à la localisation du site.
+- [ ] Embarquer un catalogue JSON local de pays, villes, coordonnées et fuseaux IANA ; vérifier licence, provenance, couverture et traductions. Aucun service externe obligatoire.
+- [ ] Mémoriser facultativement le dernier lieu choisi, sans modifier la configuration globale ; conserver la localisation administrateur dans les blocs latéraux et centerblock.
+- [ ] Adapter horaires solaires, durée du jour, calendrier local, dates des événements, orientation lunaire conventionnelle et saisons à la localisation ; partager les calculs lunaires indépendants du lieu.
+- [ ] Adapter le cache natif : clés normalisées par site, lieu, date et fuseau selon les dépendances ; nombre d'entrées strictement borné, validation des identifiants, protection contre les requêtes arbitraires et tests de charge.
+- [ ] Préserver PHP 5.6, Geeklog 2.2.2+, Denim/Eclipse, EN/FR, accessibilité et fonctionnement hors ligne. Tester notamment pays à plusieurs fuseaux, hémisphères, changements d'heure et zones polaires.
+
+### 0.5.0-dev — Localisation facultative et liens partageables
+
+- [ ] Étudier la géolocalisation navigateur sur consentement explicite, sans transmission à un service tiers ni conservation de coordonnées précises par défaut ; prévoir un repli manuel.
+- [ ] Proposer des URL géographiques stables et partageables (ex. /astronomy/france/paris/), compatibles avec le routage Geeklog et des identifiants non ambigus.
+
+### 0.6.0-dev — SEO des éphémérides locales
+
+- [ ] Étudier titres et descriptions localisés, URL canoniques, maillage interne et indexation sélective des pages apportant une valeur éditoriale réelle ; éviter les pages dupliquées et l'indexation massive de combinaisons arbitraires.
+
 ### 1.0.0 — Stabilisation [P3, soumise à validation]
 
 - [ ] Audit complet : conformité Geeklog, sécurité, accessibilité, performances, i18n et validation astronomique.
