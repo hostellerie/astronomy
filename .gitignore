@@ -1,2 +1,5 @@
-/dist/
+/dist/*
+!/dist/README.md
+!/dist/astronomy_*_2.2.2.zip
+!/dist/astronomy_*_2.2.2.zip.sha256
 /.local/
