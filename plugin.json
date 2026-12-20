@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "astronomy",
+  "name": "Astronomy",
+  "version": "0.3.0",
+  "icon": "admin/astronomy.svg",
+  "requires": {"geeklog": "2.2.2", "php": "5.6.40"}
+}

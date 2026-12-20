@@ -1,0 +1,42 @@
+<?php
+/**
+ * Astronomy | English interface strings. GPL-2.0-only.
+ * @package Astronomy
+ */
+return array(
+    'astronomy' => 'Astronomy', 'moon' => 'Moon today', 'sun' => 'Sun today',
+    'calendar' => 'Lunar calendar', 'seasons' => 'Seasons',
+    'new_moon' => 'New moon', 'waxing_crescent' => 'Waxing crescent',
+    'first_quarter' => 'First quarter', 'waxing_gibbous' => 'Waxing gibbous',
+    'full_moon' => 'Full moon', 'waning_gibbous' => 'Waning gibbous',
+    'last_quarter' => 'Last quarter', 'waning_crescent' => 'Waning crescent',
+    'illumination' => 'Illuminated', 'age' => 'Lunar age', 'days' => 'days',
+    'waxing' => 'Waxing', 'waning' => 'Waning',
+    'next_full' => 'Next full moon', 'next_new' => 'Next new moon',
+    'sunrise' => 'Sunrise', 'sunset' => 'Sunset', 'solar_noon' => 'Solar noon', 'daylight' => 'Daylight',
+    'coordinates' => 'Set the latitude and longitude in Astronomy Configuration to calculate local sun times.',
+    'polar_day' => 'The Sun stays above the standard horizon all day.',
+    'polar_night' => 'The Sun stays below the standard horizon all day.',
+    'partial' => 'Only one horizon crossing occurs on this local date.',
+    'none' => 'None on this date', 'zone' => 'Time zone',
+    'march_equinox' => 'March equinox', 'june_solstice' => 'June solstice',
+    'september_equinox' => 'September equinox', 'december_solstice' => 'December solstice',
+    'spring' => 'Spring', 'summer' => 'Summer', 'autumn' => 'Autumn', 'winter' => 'Winter',
+    'north' => 'Northern hemisphere', 'south' => 'Southern hemisphere',
+    'estimated' => 'Astronomical estimates', 'unavailable' => 'Calculations are unavailable for this date.',
+    'no_modules' => 'No Astronomy modules are enabled.', 'no_phases' => 'No principal phases in this local month.',
+    'previous' => 'Previous month', 'next' => 'Next month', 'current' => 'Current month',
+    'open_calendar' => 'Open the calendar', 'public_view' => 'Open public preview',
+    'configuration' => 'Configuration', 'help' => 'Help', 'enabled' => 'Enabled modules',
+    'step_install' => 'Install and update', 'step_blocks' => 'Display blocks',
+    'step_local' => 'Set a location and time zone', 'step_style' => 'Choose the display',
+    'step_limits' => 'Understand the estimates', 'step_problems' => 'Troubleshooting',
+    'install_help' => 'Upload the development ZIP in Geeklog’s Plugins page. When updating, use the native Update action if offered. Disable the plugin to hide all its output, or uninstall it through Geeklog to remove its configuration and registered blocks.',
+    'blocks_help' => 'Astronomy registers four native PHP blocks in Geeklog when installed. Open Blocks to place, enable or disable each block, and use Astronomy Configuration to enable the corresponding module. The public preview shows enabled modules together without changing the site layout.',
+    'local_help' => 'For Sun today, supply both decimal coordinates: north and east are positive, south and west negative. An empty time zone uses Geeklog’s site time zone. For a different observing location, choose its IANA time zone (for example Europe/Paris). The independent hemisphere setting reverses the conventional lunar sketch and season labels; Auto uses latitude when set, otherwise north.',
+    'style_help' => 'Choose a palette, width, spacing and detail level. Compact mode keeps the main results; detailed mode adds context such as the local time zone. No theme edits, external scripts or API keys are required.',
+    'limits_help' => 'Times are estimates, not navigation or eyewitness predictions. The Moon drawing shows illumination, not the Moon’s actual position or tilt in the local sky. Sun times assume a standard, unobstructed horizon; high latitudes, elevation, terrain and weather can increase the error. All event instants are converted from UTC to the chosen local time zone.',
+    'problems_help' => 'If nothing appears, verify the plugin, the relevant module, the block’s position and its access permissions in Geeklog. If sunrise or sunset is missing, verify both coordinates and look for a polar-day or polar-night notice. For an incorrect local date, check the configured time zone.',
+    'months' => array('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'),
+    'weekdays' => array('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'),
+);

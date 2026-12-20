@@ -1,0 +1,9 @@
+{# Astronomy card | GPL-2.0-only #}
+<section class="astro-card {classes}" lang="{language}">
+  <div class="astro-card__header">
+    <span class="astro-card__eyebrow">{tag}</span>
+    <h2>{title}</h2>
+  </div>
+  {body}
+  {footer}
+</section>

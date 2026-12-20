@@ -1,0 +1,31 @@
+# Astronomy | Development checks; no release or deployment (GPL-2.0-only).
+name: Development checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['5.6', '8.1', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ctype, iconv, json, tokenizer
+          coverage: none
+      - run: find . -not -path './.git/*' -not -path './dist/*' \( -name '*.php' -o -name '*.inc' \) -print0 | xargs -0 -n1 php -l
+      - run: for test in tests/*.php; do php "$test" || exit "$?"; done
+      - if: matrix.php == '8.4'
+        run: sh tools/build-zip.sh
+      - if: matrix.php == '8.4'
+        uses: actions/upload-artifact@v4
+        with:
+          name: astronomy-development-zip
+          path: dist/astronomy-*

@@ -1,0 +1,7 @@
+{# Astronomy native help | GPL-2.0-only #}
+<div class="astro-help" lang="{language}">
+  <h1>{title}</h1>
+  <nav aria-label="{title}" class="astro-help__nav">{navigation}</nav>
+  <section class="astro-help__status"><h2>{enabled_heading}</h2>{enabled}</section>
+  <div class="astro-help__topics">{topics}</div>
+</div>

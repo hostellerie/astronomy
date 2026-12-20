@@ -1,0 +1,5 @@
+{# Astronomy overview | GPL-2.0-only #}
+<div class="astro-overview" lang="{language}">
+  <h1>{title}</h1>
+  <div class="astro-overview__grid">{cards}</div>
+</div>

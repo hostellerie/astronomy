@@ -1,0 +1,42 @@
+<?php
+/**
+ * Astronomy | Interface française. GPL-2.0-only.
+ * @package Astronomy
+ */
+return array(
+    'astronomy' => 'Astronomie', 'moon' => 'La Lune aujourd’hui', 'sun' => 'Le Soleil aujourd’hui',
+    'calendar' => 'Calendrier lunaire', 'seasons' => 'Saisons',
+    'new_moon' => 'Nouvelle lune', 'waxing_crescent' => 'Premier croissant',
+    'first_quarter' => 'Premier quartier', 'waxing_gibbous' => 'Lune gibbeuse croissante',
+    'full_moon' => 'Pleine lune', 'waning_gibbous' => 'Lune gibbeuse décroissante',
+    'last_quarter' => 'Dernier quartier', 'waning_crescent' => 'Dernier croissant',
+    'illumination' => 'Disque éclairé', 'age' => 'Âge de la Lune', 'days' => 'jours',
+    'waxing' => 'Croissante', 'waning' => 'Décroissante',
+    'next_full' => 'Prochaine pleine lune', 'next_new' => 'Prochaine nouvelle lune',
+    'sunrise' => 'Lever du Soleil', 'sunset' => 'Coucher du Soleil', 'solar_noon' => 'Midi solaire', 'daylight' => 'Durée du jour',
+    'coordinates' => 'Renseignez la latitude et la longitude dans la configuration d’Astronomy pour calculer les horaires locaux.',
+    'polar_day' => 'Le Soleil reste au-dessus de l’horizon standard toute la journée.',
+    'polar_night' => 'Le Soleil reste sous l’horizon standard toute la journée.',
+    'partial' => 'Le Soleil ne franchit l’horizon qu’une fois à cette date locale.',
+    'none' => 'Aucun à cette date', 'zone' => 'Fuseau horaire',
+    'march_equinox' => 'Équinoxe de mars', 'june_solstice' => 'Solstice de juin',
+    'september_equinox' => 'Équinoxe de septembre', 'december_solstice' => 'Solstice de décembre',
+    'spring' => 'Printemps', 'summer' => 'Été', 'autumn' => 'Automne', 'winter' => 'Hiver',
+    'north' => 'Hémisphère nord', 'south' => 'Hémisphère sud',
+    'estimated' => 'Estimations astronomiques', 'unavailable' => 'Les calculs ne sont pas disponibles pour cette date.',
+    'no_modules' => 'Aucun module Astronomy n’est activé.', 'no_phases' => 'Aucune phase principale dans ce mois local.',
+    'previous' => 'Mois précédent', 'next' => 'Mois suivant', 'current' => 'Mois en cours',
+    'open_calendar' => 'Ouvrir le calendrier', 'public_view' => 'Ouvrir l’aperçu public',
+    'configuration' => 'Configuration', 'help' => 'Aide', 'enabled' => 'Modules activés',
+    'step_install' => 'Installer et mettre à jour', 'step_blocks' => 'Afficher les blocs',
+    'step_local' => 'Indiquer un lieu et un fuseau horaire', 'step_style' => 'Choisir la présentation',
+    'step_limits' => 'Comprendre les estimations', 'step_problems' => 'Résoudre les problèmes courants',
+    'install_help' => 'Téléversez le ZIP de développement dans le gestionnaire d’extensions Geeklog. En cas de mise à jour, utilisez l’action native si elle est proposée. Désactivez le plugin pour masquer tout son affichage ou désinstallez-le depuis Geeklog pour retirer sa configuration et ses blocs.',
+    'blocks_help' => 'Astronomy déclare quatre blocs PHP natifs lors de son installation. Dans Blocs, choisissez leur emplacement et activez ou désactivez-les. Activez aussi le module correspondant dans la configuration d’Astronomy. L’aperçu public rassemble les modules actifs sans modifier la mise en page du site.',
+    'local_help' => 'Pour les horaires du Soleil, renseignez les deux coordonnées décimales : nord et est en positif, sud et ouest en négatif. Un fuseau vide reprend celui du site. Pour un autre lieu, choisissez son fuseau IANA (par exemple Europe/Paris). L’hémisphère inverse le dessin conventionnel de la Lune et les noms des saisons. Le mode Auto utilise la latitude si elle est renseignée, sinon le nord.',
+    'style_help' => 'Choisissez une palette, une largeur, un espacement et le niveau de détail. Le mode compact conserve les principaux résultats. Le mode détaillé ajoute notamment le fuseau local. Aucune modification du thème, aucun script externe ni clé API ne sont nécessaires.',
+    'limits_help' => 'Les horaires sont des estimations : ils ne servent ni à la navigation ni à prévoir une observation réelle. Le dessin de la Lune montre sa fraction éclairée, pas son orientation réelle dans le ciel. Les calculs solaires supposent un horizon dégagé standard ; latitude élevée, relief, altitude et météo peuvent augmenter l’écart. Les instants sont calculés en UTC puis convertis dans le fuseau local.',
+    'problems_help' => 'Si rien ne s’affiche, vérifiez que le plugin et le module sont actifs, puis contrôlez l’emplacement et les droits du bloc. Si un lever ou coucher manque, vérifiez les deux coordonnées et le message éventuel de jour ou nuit polaire. Si la date locale est incorrecte, vérifiez le fuseau choisi.',
+    'months' => array('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'),
+    'weekdays' => array('Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'),
+);
