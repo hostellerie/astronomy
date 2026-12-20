@@ -12,7 +12,8 @@ mkdir "$stage/astronomy"
 cp LICENSE README.md ROADMAP.md CHANGELOG.md plugin.json *.php functions.inc "$stage/astronomy/"
 for dir in admin docs language lib public_html templates; do cp -R "$dir" "$stage/astronomy/"; done
 find "$stage/astronomy" -type f -exec chmod 0644 {} +
-TZ=UTC find "$stage/astronomy" -type f -exec touch -t 200001010000.00 {} +
+export TZ=UTC
+find "$stage/astronomy" -type f -exec touch -t 200001010000.00 {} +
 (cd "$stage" && find astronomy -type f | LC_ALL=C sort | zip -q -X candidate.zip -@)
 unzip -tq "$stage/candidate.zip"
 mv "$stage/candidate.zip" "dist/astronomy-$version.zip"
