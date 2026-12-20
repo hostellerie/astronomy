@@ -1,5 +1,14 @@
 # Astronomy changelog
 
+## 0.3.1 — development candidate, not an official release
+
+- Separate sidebar and overview modules, with existing choices preserved on upgrade.
+- Add opt-in translated sidebar links, homepage-only placement, a compact
+  native homepage promotion and a native plugin menu link.
+- Improve readability in narrow columns while preserving the existing palettes.
+- Share numerical work between placements and use longer, bounded, site-local
+  cache windows that end at the applicable civil and astronomical boundaries.
+
 ## 0.3.0 — development candidate, not an official release
 
 - Added four configurable, native Geeklog modules: Moon today, Sun today,

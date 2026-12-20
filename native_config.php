@@ -22,6 +22,14 @@ function astronomy_config_entries()
         'spacing' => array('normal', 'select', 3),
         'palette' => array('night', 'select', 4),
         'detail' => array('detailed', 'select', 6),
+        'sidebar_home_only' => array(0, 'select', 0),
+        'sidebar_promo' => array(0, 'select', 0),
+        'moon_page_enabled' => array(1, 'select', 0),
+        'sun_page_enabled' => array(0, 'select', 0),
+        'calendar_page_enabled' => array(0, 'select', 0),
+        'seasons_page_enabled' => array(0, 'select', 0),
+        'center_promo' => array(0, 'select', 0),
+        'menu_link' => array(0, 'select', 0),
     );
 }
 
@@ -83,7 +91,14 @@ function astronomy_normalize_config(array $values)
     $clean = array();
     $choices = astronomy_config_choices();
     foreach (astronomy_config_entries() as $key => $entry) {
-        $raw = array_key_exists($key, $values) ? $values[$key] : $entry[0];
+        $default = $entry[0];
+        if (substr($key, -13) === '_page_enabled') {
+            $legacyKey = substr($key, 0, -13) . '_enabled';
+            if (isset($clean[$legacyKey])) {
+                $default = $clean[$legacyKey];
+            }
+        }
+        $raw = array_key_exists($key, $values) ? $values[$key] : $default;
         if ($entry[2] === 0) {
             $clean[$key] = in_array($raw, array(1, '1', true), true);
         } elseif ($entry[2] !== null) {

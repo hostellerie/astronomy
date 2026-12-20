@@ -19,15 +19,20 @@ not a stable release.
    if Geeklog offers it for an existing installation.
 2. Open **Astronomy → Help** under the native administrative menu. The plugin
    starts with **Moon today** enabled. The **Configuration** button leads to
-   native Geeklog settings, where each of the four modules can be turned on or
-   off. Select the left or right column in Astronomy Configuration. Geeklog’s
-   Blocks panel lists the dynamically registered blocks.
+   native Geeklog settings, where you choose the sidebar and overview modules independently.
+   Select the left or right column and, optionally, restrict native sidebar
+   blocks to the first homepage. Geeklog’s Blocks panel lists the dynamically registered blocks.
 3. For the solar card, enter a decimal latitude and longitude. East and north
    are positive. Set the observatory's time zone if it differs from the site's
    IANA time zone. Blank coordinates do not affect the other three modules.
 4. Choose the size, spacing, palette, detail level and lunar orientation.
    Visit the site's `/astronomy/` page to see enabled cards without changing
-   home-page placement. The public calendar can be browsed by month.
+   home-page placement. The public calendar can be browsed by month. Optional
+   overview promotion consists of a translated link in each sidebar card, a
+   compact first-homepage center block, and a native plugin menu entry. Each
+   placement can be switched off; a theme must render the native plugin menu
+   entry for it to be visible. Upgrading from 0.3.0 copies the earlier module
+   choices to the overview and leaves promotion off.
 5. To stop showing the cards without losing the settings, disable Astronomy.
    Native uninstall discards plugin settings; there is no dedicated astronomy
    database table.
@@ -50,10 +55,13 @@ See [lunar algorithms and fixtures](docs/moon.md) and [solar/seasonal algorithms
 and fixtures](docs/sun.md) for measured errors and supported intervals. Event
 instants are calculated in UTC and converted for display.
 
-Native Geeklog caching, when available, keeps one short-lived entry per
-module and site. Input changes and local-day/month boundaries invalidate the
-corresponding result. Calendar browsing outside the current month does not
-write one permanent entry per visited month.
+Astronomy shares the numerical results between sidebar and overview, with
+request-local reuse and persistent native Geeklog caching when enabled.
+Maximum lifetimes are 15 minutes (Moon), 24 hours (Sun and Seasons), and 30
+days (calendar). Relevant local-day, month, configuration and event boundaries
+can expire a result earlier. At most five native slots are used per site, with
+separate slots for the current and last browsed month. No rendered HTML is
+cached. Clearing the Geeklog cache only causes the next request to recalculate.
 
 ## Develop
 

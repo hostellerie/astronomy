@@ -48,3 +48,21 @@
     .astro-card--roomy { --astro-pad: .85rem; }
     .astro-card .astro-values > div { gap: .15rem .55rem; }
 }
+
+/* Narrow columns are a container constraint, not a viewport breakpoint. */
+.astro-card--sidebar { --astro-pad: .7rem; container: astronomy-sidebar / inline-size; }
+.astro-card--sidebar .astro-calendar { font-size: .9em; border-spacing: 1px; }
+.astro-card--sidebar .astro-calendar td { overflow-wrap: normal; white-space: nowrap; }
+.astro-card--sidebar .astro-values dd { max-width: 100%; }
+.astro-card--sidebar .astro-values time { overflow-wrap: normal; }
+.astro-card .astro-promo { margin: .65rem 0 0; padding-top: .35rem; border-top: 1px solid var(--astro-line); }
+.astro-card .astro-promo a { display: inline-flex; align-items: center; min-height: 44px; color: var(--astro-accent); text-decoration: underline; text-underline-offset: .15em; }
+.astro-card--promotion { max-width: 48rem; }
+.astro-card--promotion .astro-card__header { margin-bottom: .35rem; padding-bottom: 0; border-bottom: 0; }
+.astro-card--promotion .astro-promo { margin-top: .35rem; }
+@container astronomy-sidebar (max-width: 185px) {
+    .astro-card--sidebar .astro-values > div { display: grid; gap: .1rem; }
+    .astro-card--sidebar .astro-calendar__marker { display: block; line-height: .65; }
+}
+.astro-card--sidebar.astro-card--compact { --astro-pad: .65rem; }
+.astro-card--sidebar.astro-card--roomy { --astro-pad: .85rem; }

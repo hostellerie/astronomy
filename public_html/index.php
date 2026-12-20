@@ -12,7 +12,7 @@ require_once $_CONF['path'] . 'plugins/astronomy/lib/render.php';
 $t = astronomy_ui_text();
 $cards = '';
 foreach (array('moon', 'sun', 'calendar', 'seasons') as $module) {
-    $result = astronomy_render_block($module, isset($_GET['month']) ? $_GET['month'] : null, true);
+    $result = astronomy_render_block($module, isset($_GET['month']) ? $_GET['month'] : null, true, 'page');
     if ($result !== '') {
         $cards .= '<div id="astronomy-' . $module . '">' . $result . '</div>';
     }

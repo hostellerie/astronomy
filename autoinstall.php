@@ -1,6 +1,6 @@
 <?php
 /**
- * Astronomy 0.3.0 | Geeklog package discovery and configuration installation.
+ * Astronomy 0.3.1 | Geeklog package discovery and configuration installation.
  * SPDX-License-Identifier: GPL-2.0-only
  * @package Astronomy
  */
@@ -14,7 +14,7 @@ function plugin_autoinstall_astronomy($plugin)
 {
     return array(
         'info' => array('pi_name' => 'astronomy', 'pi_display_name' => 'Astronomy',
-            'pi_version' => '0.3.0', 'pi_gl_version' => '2.2.2',
+            'pi_version' => '0.3.1', 'pi_gl_version' => '2.2.2',
             'pi_homepage' => 'https://github.com/hostellerie/astronomy'),
         'groups' => array('Astronomy Admin' => 'Administer Astronomy and its blocks'),
         'features' => array('astronomy.admin' => 'Manage Astronomy',
@@ -46,6 +46,12 @@ function plugin_load_configuration_astronomy($plugin)
     $entries = array('sg_main' => array(null, 'subgroup', null),
         'tab_main' => array(null, 'tab', null), 'fs_main' => array(null, 'fieldset', null));
     $entries += astronomy_config_entries();
+    // On upgrades, initialize absent page settings from the site's old sidebar configuration.
+    $before = astronomy_get_config();
+    foreach (array('moon', 'sun', 'calendar', 'seasons') as $module) {
+        $key = $module . '_page_enabled';
+        $entries[$key][0] = $before[$key] ? 1 : 0;
+    }
     $sort = 0;
     foreach ($entries as $name => $entry) {
         $escaped = DB_escapeString($name);

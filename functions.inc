@@ -73,7 +73,7 @@ function plugin_getheadercode_astronomy()
 
 /**
  * @param string $side Requested native block column.
- * @param string $topic Native topic. Astronomy enables its blocks site-wide.
+ * @param string $topic Native topic.
  * @return array Native descriptors for Blocks administration.
  */
 function plugin_getBlocksConfig_astronomy($side, $topic = '')
@@ -90,7 +90,8 @@ function plugin_getBlocksConfig_astronomy($side, $topic = '')
             'title' => astronomy_native_label($title), 'type' => 'dynamic',
             'onleft' => $side === 'left' ? 1 : 0, 'blockorder' => $order,
             'allow_autotags' => false, 'help' => '', 'enable' => $config[$module . '_enabled'],
-            'topic_option' => TOPIC_ALL_OPTION, 'topic' => array(), 'inherit' => array());
+            'topic_option' => $config['sidebar_home_only'] ? TOPIC_HOMEONLY_OPTION : TOPIC_ALL_OPTION,
+            'topic' => array(), 'inherit' => array());
         $order += 10;
     }
     return $blocks;
@@ -109,6 +110,9 @@ function plugin_getBlocks_astronomy($side, $topic = '')
             continue;
         }
         $block['content'] = astronomy_native_block(substr($block['name'], strlen('astronomy_')));
+        if ($block['content'] === '') {
+            continue;
+        }
         $block['convert_newlines'] = false;
         $block['css_id'] = $block['name'];
         $block['css_classes'] = 'astronomy-native-block';
@@ -124,7 +128,8 @@ function plugin_getBlocks_astronomy($side, $topic = '')
 function astronomy_native_block($module)
 {
     $config = astronomy_get_config();
-    if (empty($config[$module . '_enabled'])) {
+    if (empty($config[$module . '_enabled'])
+        || ($config['sidebar_home_only'] && !COM_onFrontpage())) {
         return '';
     }
     global $_ASTRONOMY_NEEDS_CSS;
@@ -134,6 +139,70 @@ function astronomy_native_block($module)
         $_ASTRONOMY_NEEDS_CSS = true;
     }
     return $html;
+}
+
+/** @return string Canonical link to the full page at the current site's URL. */
+function astronomy_native_public_url()
+{
+    global $_CONF;
+    return rtrim($_CONF['site_url'], '/') . '/astronomy/';
+}
+
+/**
+ * @param array $text Astronomy's UTF-8 interface dictionary.
+ * @return string Escaped UTF-8 link for a card footer or center promotion.
+ */
+function astronomy_native_promotional_link(array $text)
+{
+    return '<p class="astro-promo"><a href="'
+        . htmlspecialchars(astronomy_native_public_url(), ENT_QUOTES, 'UTF-8') . '">'
+        . htmlspecialchars($text['promotion_link'], ENT_QUOTES, 'UTF-8') . '</a></p>';
+}
+
+/**
+ * @param array $config Effective native settings.
+ * @return bool Whether the public page has at least one enabled module.
+ */
+function astronomy_native_has_page_modules(array $config)
+{
+    foreach (array('moon', 'sun', 'calendar', 'seasons') as $module) {
+        if ($config[$module . '_page_enabled']) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** @return array Optional native public menu link contributed to Geeklog themes. */
+function plugin_getmenuitems_astronomy()
+{
+    $config = astronomy_get_config();
+    return $config['menu_link'] && astronomy_native_has_page_modules($config)
+        ? array('Astronomy' => astronomy_native_public_url()) : array();
+}
+
+/**
+ * @param int $where Native placement; top only, never replaces page contents.
+ * @param int $page Page number within the main article index.
+ * @param string $topic Native topic (empty for the home page).
+ * @return string Compact promotional markup or blank.
+ */
+function plugin_centerblock_astronomy($where = 1, $page = 1, $topic = '')
+{
+    global $_ASTRONOMY_NEEDS_CSS;
+    $config = astronomy_get_config();
+    if (!$config['center_promo'] || (int) $where !== 1 || (int) $page !== 1
+        || $topic !== '' || !COM_onFrontpage() || !astronomy_native_has_page_modules($config)) {
+        return '';
+    }
+    require_once __DIR__ . '/lib/render.php';
+    $text = astronomy_ui_text();
+    $_ASTRONOMY_NEEDS_CSS = true;
+    return astronomy_ui_charset('<section class="astro-card astro-card--promotion astro-card--'
+        . astronomy_ui_h($config['palette']) . '" lang="' . astronomy_ui_h(astronomy_ui_language()) . '">'
+        . '<h2>' . astronomy_ui_h($text['astronomy']) . '</h2><p>'
+        . astronomy_ui_h($text['promotion_description']) . '</p>'
+        . astronomy_native_promotional_link($text) . '</section>');
 }
 
 /** @return string Native Moon Today PHP-block content. */

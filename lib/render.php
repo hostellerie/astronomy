@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/moon.php';
 require_once __DIR__ . '/sun.php';
+require_once __DIR__ . '/cache.php';
 
 /** Return the UI language (English fallback) from the native locale. */
 function astronomy_ui_language()
@@ -107,32 +108,6 @@ function astronomy_ui_info($text)
     return '<p class="astro-info">' . astronomy_ui_h($text) . '</p>';
 }
 
-/** Cache pure calculations in a bounded native cache slot, not a data table. */
-function astronomy_ui_remember($slot, array $inputs, $ttl, $calculate)
-{
-    global $_CONF;
-    static $request = array();
-    $site = isset($_CONF['site_url']) ? $_CONF['site_url'] : '';
-    $id = 'astronomy-' . substr(sha1($site), 0, 16) . '-' . $slot;
-    $signature = sha1(serialize(array('astronomy-0.3.0-v1', $inputs)));
-    if (isset($request[$id][$signature])) {
-        return $request[$id][$signature];
-    }
-    if ($ttl > 0 && class_exists('Geeklog\Cache')) {
-        $entry = \Geeklog\Cache::get($id);
-        if (is_array($entry) && isset($entry['id'], $entry['value']) && $entry['id'] === $signature) {
-            $request[$id][$signature] = $entry['value'];
-            return $entry['value'];
-        }
-    }
-    $result = call_user_func($calculate);
-    $request[$id][$signature] = $result;
-    if ($ttl > 0 && class_exists('Geeklog\Cache')) {
-        \Geeklog\Cache::set($id, array('id' => $signature, 'value' => $result), $ttl);
-    }
-    return $result;
-}
-
 /** Determine the conventional southern view, using latitude only in Auto. */
 function astronomy_ui_south(array $conf)
 {
@@ -140,16 +115,10 @@ function astronomy_ui_south(array $conf)
         || ($conf['hemisphere'] === 'auto' && $conf['latitude'] !== '' && $conf['latitude'] < 0);
 }
 
-/** Render the Moon card body. Recompute at most once per minute. */
+/** Render the Moon card body using the shared lunar snapshot. */
 function astronomy_ui_moon($timestamp, DateTimeZone $zone, array $conf, array $t)
 {
-    $m = astronomy_ui_remember('moon', array(floor($timestamp / 60)), 120, function () use ($timestamp) {
-        return astronomy_moon_today($timestamp);
-    });
-    // A cached event already passed must not be labelled "next".
-    if ($m['next_full'] <= $timestamp || $m['next_new'] <= $timestamp) {
-        $m = astronomy_moon_today($timestamp);
-    }
+    $m = astronomy_cached_moon($timestamp, $zone, $conf);
     $pct = number_format($m['illumination'], 0) . ' %';
     $age = number_format($m['age'], 1, astronomy_ui_language() === 'fr' ? ',' : '.', '') . ' ' . $t['days'];
     return '<div class="astro-moon">' . astronomy_moon_svg($m['illumination'], $m['waxing'], astronomy_ui_south($conf))
@@ -167,11 +136,7 @@ function astronomy_ui_sun($timestamp, DateTimeZone $zone, array $conf, array $t)
     if ($conf['latitude'] === '' || $conf['longitude'] === '') {
         return astronomy_ui_info($t['coordinates']);
     }
-    $date = astronomy_ui_date($timestamp, $zone)->format('Y-m-d');
-    $s = astronomy_ui_remember('sun', array($date, $zone->getName(), $conf['latitude'], $conf['longitude']), 3600,
-        function () use ($timestamp, $zone, $conf) {
-            return astronomy_sun_today($timestamp, $conf['latitude'], $conf['longitude'], $zone);
-        });
+    $s = astronomy_cached_sun($timestamp, $zone, $conf);
     $seconds = (int) (round($s['daylight'] / 60) * 60);
     $duration = sprintf('%d h %02d min', floor($seconds / 3600), ($seconds % 3600) / 60);
     return astronomy_ui_values(array(
@@ -192,7 +157,7 @@ function astronomy_ui_month($month, DateTimeImmutable $current)
 }
 
 /** Render the day grid and local-time legend for the four principal lunar phases. */
-function astronomy_ui_calendar($timestamp, DateTimeZone $zone, array $t, $month, $showNavigation)
+function astronomy_ui_calendar($timestamp, DateTimeZone $zone, array $t, $month, $showNavigation, array $conf = array())
 {
     global $_CONF;
     $current = astronomy_ui_date($timestamp, $zone);
@@ -200,8 +165,7 @@ function astronomy_ui_calendar($timestamp, DateTimeZone $zone, array $t, $month,
     $first = new DateTimeImmutable($ym . '-01 12:00:00', $zone);
     $year = (int) $first->format('Y');
     $monthNumber = (int) $first->format('n');
-    $events = astronomy_ui_remember('calendar', array($ym, $zone->getName()), $ym === $current->format('Y-m') ? 3600 : 0,
-        function () use ($year, $monthNumber, $zone) { return astronomy_lunar_calendar($year, $monthNumber, $zone); });
+    $events = astronomy_cached_calendar($timestamp, $zone, $conf, $year, $monthNumber);
     $dates = array();
     $legend = array();
     foreach ($events as $event) {
@@ -246,6 +210,9 @@ function astronomy_ui_calendar($timestamp, DateTimeZone $zone, array $t, $month,
         return $html . '<a href="' . astronomy_ui_h($base . '#astronomy-calendar') . '">'
             . astronomy_ui_h($t['current']) . '</a></nav>';
     }
+    if (isset($conf['calendar_page_enabled']) && !$conf['calendar_page_enabled']) {
+        return $html;
+    }
     return $html . '<div class="astro-nav"><a href="' . astronomy_ui_h($base . '#astronomy-calendar') . '">'
         . astronomy_ui_h($t['open_calendar']) . '</a></div>';
 }
@@ -253,11 +220,7 @@ function astronomy_ui_calendar($timestamp, DateTimeZone $zone, array $t, $month,
 /** Render the next four seasonal events and their local hemisphere labels. */
 function astronomy_ui_seasons($timestamp, DateTimeZone $zone, array $conf, array $t)
 {
-    $events = astronomy_ui_remember('seasons', array(floor($timestamp / 300)), 600,
-        function () use ($timestamp) { return astronomy_seasons($timestamp); });
-    if ($events && $events[0]['timestamp'] <= $timestamp) {
-        $events = astronomy_seasons($timestamp);
-    }
+    $events = astronomy_cached_seasons($timestamp, $zone, $conf);
     $names = array('march_equinox' => array('spring', 'autumn'), 'june_solstice' => array('summer', 'winter'),
         'september_equinox' => array('autumn', 'spring'), 'december_solstice' => array('winter', 'summer'));
     $south = astronomy_ui_south($conf);
@@ -271,13 +234,14 @@ function astronomy_ui_seasons($timestamp, DateTimeZone $zone, array $conf, array
 }
 
 /** Render one enabled module via Geeklog's theme-aware template resolver. */
-function astronomy_render_block($module, $month = null, $showNavigation = false)
+function astronomy_render_block($module, $month = null, $showNavigation = false, $surface = 'sidebar')
 {
     if (!in_array($module, array('moon', 'sun', 'calendar', 'seasons'), true)) {
         return '';
     }
     $conf = astronomy_get_config();
-    if (!$conf[$module . '_enabled']) {
+    $sidebar = $surface !== 'page';
+    if (!$conf[$module . ($sidebar ? '_enabled' : '_page_enabled')]) {
         return '';
     }
     $zone = astronomy_ui_zone($conf);
@@ -289,7 +253,7 @@ function astronomy_render_block($module, $month = null, $showNavigation = false)
         } elseif ($module === 'sun') {
             $body = astronomy_ui_sun($now, $zone, $conf, $t);
         } elseif ($module === 'calendar') {
-            $body = astronomy_ui_calendar($now, $zone, $t, $month, $showNavigation);
+            $body = astronomy_ui_calendar($now, $zone, $t, $month, $showNavigation, $conf);
         } else {
             $body = astronomy_ui_seasons($now, $zone, $conf, $t);
         }
@@ -300,7 +264,11 @@ function astronomy_render_block($module, $month = null, $showNavigation = false)
     }
     $footer = $conf['detail'] === 'detailed'
         ? astronomy_ui_info($t['estimated'] . ' · ' . $t['zone'] . ' : ' . $zone->getName()) : '';
-    $classes = 'astro-card--' . $conf['palette'] . ' astro-card--' . $conf['size'] . ' astro-card--' . $conf['spacing'];
+    if ($sidebar && $conf['sidebar_promo'] && astronomy_native_has_page_modules($conf)) {
+        $footer .= astronomy_native_promotional_link($t);
+    }
+    $classes = ($sidebar ? 'astro-card--sidebar ' : '') . 'astro-card--' . $conf['palette']
+        . ' astro-card--' . $conf['size'] . ' astro-card--' . $conf['spacing'];
     return astronomy_ui_charset(astronomy_ui_template('card', array(
         'classes' => astronomy_ui_h($classes), 'language' => astronomy_ui_language(),
         'tag' => astronomy_ui_h($t['astronomy']), 'title' => astronomy_ui_h($t[$module]),

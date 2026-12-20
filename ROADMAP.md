@@ -1,7 +1,7 @@
 # Astronomy — Roadmap de développement
 
 Mise à jour : 20 décembre 2026  
-Statut : candidat de développement 0.3.0 regroupant les quatre modules, aucune release officielle.
+Statut : finalisation du candidat de développement 0.3.1 ; aucune release officielle.
 Dépôt : https://github.com/hostellerie/astronomy
 
 ## Mission
@@ -59,6 +59,21 @@ Créer un plugin natif pour Geeklog affichant, dans des blocs configurables, des
 - ZIP natif installé : Geeklog 2.2.2 / PHP 5.6.40 et Geeklog 2.2.3 Beta 2 / PHP 8.4.27, Debian ARM64. Denim et Eclipse, trois largeurs Chromium (320/390/1280 px), français et anglais. Mise à jour simulée, désinstallation et réinstallation natives vérifiées sur 2.2.2.
 - Sur les données de référence USNO comparées : 299 phases, écart maximal de 44 s ; 14 mesures d’illumination, 0,45 point au maximum ; 18 heures solaires, 45 s au maximum ; 12 instants saisonniers, 49 s au maximum. Ces échantillons ne garantissent pas la même précision partout. Voir [Lune](docs/moon.md) et [Soleil et saisons](docs/sun.md).
 - Les fonctionnalités Daylight autonome et lever/coucher de Lune restent hors périmètre de la première livraison. Ni release stable ni déploiement en production. Non qualifiés : Safari, Firefox, lecteurs d’écran réels et PostgreSQL (pas de table Astronomy).
+
+## Qualification complémentaire du candidat 0.3.1
+
+- Affichage indépendant des modules sur la page complète et dans les blocs. Mise à jour additive depuis 0.3.0 : les réglages précédents sont repris et les trois promotions restent désactivées par défaut. La limitation des blocs à l’accueil s’appuie sur Geeklog ; l’encart central ne remplace aucun article. Le menu requiert un thème qui affiche les éléments natifs des plugins.
+- Cache Geeklog persistant et borné : Lune 15 min, Soleil/saisons 24 h et calendrier 30 j au maximum. Recalcul des résultats qui changent au passage du jour, du mois, de la nouvelle/pleine lune ou d’un solstice/équinoxe. La phase et l’illumination indicatives restent rafraîchies au plus toutes les 15 min en temps normal. Pas de cache HTML.
+
+### Mesures locales, Debian 13 ARM64, PHP 8.4.27
+
+| Mesure (médiane) | Cache natif froid | Cache natif chaud | Sans persistance native |
+| --- | ---: | ---: | ---: |
+| Calcul et cache seuls : 41 requêtes par mode | 2,841 ms | 0,602 ms | 1,752 ms |
+| Page Geeklog intégrale : 31 requêtes par mode | 101,1 ms | 106,3 ms | 97,7 ms |
+| CPU PHP, page intégrale | 44,28 ms | 43,73 ms | 43,86 ms |
+
+Le scénario instrumenté affichait huit cartes (deux exemplaires de chaque module sous Geeklog 2.2.3 Beta 2 et Denim), mais seulement quatre calculs à froid et sans persistance, zéro à chaud. Le pic PHP est resté proche de 1,55 Mo. Le cache réduit le travail de calcul, mais aucun gain de latence de la page entière n’a été observé sur ce banc. Le nettoyage natif du cache a déclenché un recalcul complet à la requête suivante. Vérification multisite à URL et répertoire de cache partagés, préfixes SQL distincts ; cinq entrées par site au maximum (~3 Ko de données mesurées après navigation dans 12 mois).
 
 ## Critères d'acceptation de 0.1.0-dev
 
