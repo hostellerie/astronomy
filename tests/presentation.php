@@ -28,7 +28,11 @@ astronomy_test_render(array_keys($en) === array_keys($fr), 'English/French trans
 astronomy_test_render(astronomy_ui_h('A & "B" {current page}') === 'A &amp; &quot;B&quot; &#123;current page&#125;', 'escape text and template tokens');
 astronomy_test_render(astronomy_ui_charset('Été • 🌙') === '&#201;t&#233; &#8226; &#127769;', 'legacy document preserves accents and visual markers');
 $_CONF = array('site_url' => 'http://127.0.0.1', 'language' => 'french_france_utf-8', 'timezone' => 'Asia/Bangkok');
-astronomy_test_render(astronomy_ui_language() === 'fr', 'native French locale');
+$mockLanguage = 'french_france_utf-8';
+astronomy_test_render(astronomy_ui_language() === 'fr', 'effective Geeklog French locale');
+$mockLanguage = 'english';
+astronomy_test_render(astronomy_ui_language() === 'en', 'public presentation follows effective Geeklog English locale');
+$mockLanguage = 'french_france_utf-8';
 $zone = astronomy_ui_zone(array('timezone' => ''));
 astronomy_test_render($zone->getName() === 'Asia/Bangkok', 'use site IANA time zone');
 $now = new DateTimeImmutable('2026-12-20T12:00:00+07:00');
