@@ -15,6 +15,14 @@ $mockHome = false;
 $mockConfig = array();
 $_TABLES = array('conf_values' => 'fixture_conf_values');
 $LANG_configsections = $LANG_confignames = $LANG_configsubgroups = $LANG_tab = $LANG_fs = $LANG_configselects = array();
+$mockLanguage = 'french_france';
+
+/** @return string Effective Geeklog language fixture. */
+function COM_getLanguage()
+{
+    global $mockLanguage;
+    return $mockLanguage;
+}
 
 /** @return string Legacy browser charset fixture. */
 function COM_getCharset()
