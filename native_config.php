@@ -122,8 +122,8 @@ function astronomy_get_config()
 /** @return bool True when the current native language is French. */
 function astronomy_native_french()
 {
-    global $_CONF;
-    return isset($_CONF['language']) && strpos(strtolower($_CONF['language']), 'french') === 0;
+    $language = function_exists('COM_getLanguage') ? COM_getLanguage() : '';
+    return is_string($language) && strpos(strtolower($language), 'french') === 0;
 }
 
 /**
