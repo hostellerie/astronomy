@@ -10,8 +10,8 @@ require_once __DIR__ . '/cache.php';
 /** Return the UI language (English fallback) from the native locale. */
 function astronomy_ui_language()
 {
-    global $_CONF;
-    $language = isset($_CONF['language']) ? strtolower($_CONF['language']) : '';
+    $language = function_exists('COM_getLanguage') ? COM_getLanguage() : '';
+    $language = is_string($language) ? strtolower($language) : '';
     return strpos($language, 'french') === 0 || preg_match('/^fr(?:[-_]|$)/', $language) ? 'fr' : 'en';
 }
 
