@@ -3,6 +3,12 @@
  * Astronomy | Presentation and locale smoke tests (GPL-2.0-only).
  * @package Astronomy
  */
+$mockLanguage = 'english';
+function COM_getLanguage()
+{
+    global $mockLanguage;
+    return $mockLanguage;
+}
 function COM_getCharset()
 {
     return 'iso-8859-1';
