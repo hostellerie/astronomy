@@ -142,6 +142,10 @@ function astronomy_native_assert($condition, $message)
 
 require dirname(__DIR__) . '/functions.inc';
 require dirname(__DIR__) . '/configuration_validation.php';
+astronomy_native_assert(astronomy_native_french(), 'native configuration uses effective Geeklog French language');
+$mockLanguage = 'english';
+astronomy_native_assert(!astronomy_native_french(), 'native configuration follows effective Geeklog English language');
+$mockLanguage = 'french_france';
 
 $metadata = plugin_autoinstall_astronomy('astronomy');
 astronomy_native_assert($metadata['info']['pi_version'] === plugin_chkVersion_astronomy(), 'Version parity');
